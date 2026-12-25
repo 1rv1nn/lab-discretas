@@ -1,4 +1,4 @@
-data Nat = Cero | Suc Nat deriving (Eq, Show)
+data Natural = Cero | Suc Natural deriving (Eq, Show)
 
 {-
  Función: suma_nat
@@ -7,7 +7,7 @@ data Nat = Cero | Suc Nat deriving (Eq, Show)
  Uso: suma_nat (Suc(Suc(Suc(Cero)))) (Suc(Suc(Suc(Suc(Cero))))) = Suc (Suc (Suc (Suc (Suc (Suc (Suc Cero))))))
 -}
 
-suma_nat :: Nat -> Nat -> Nat
+suma_nat :: Natural -> Natural -> Natural
 suma_nat Cero n = n
 suma_nat (Suc m) n = suma_nat m (Suc n)
 
@@ -18,7 +18,7 @@ suma_nat (Suc m) n = suma_nat m (Suc n)
  Uso: multiplica_nat (Suc(Suc(Suc(Cero)))) (Suc(Suc(Suc(Suc(Cero))))) = Suc (Suc (Suc (Suc (Suc (Suc (Suc (Suc (Suc (Suc (Suc (Suc Cero)))))))))))
 -}
 
-multiplica_nat :: Nat -> Nat -> Nat
+multiplica_nat :: Natural -> Natural -> Natural
 multiplica_nat Cero n = Cero
 multiplica_nat (Suc m) n =suma_nat n (multiplica_nat n m)
 

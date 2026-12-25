@@ -1,4 +1,4 @@
-data Ent = Zero | Succ Ent | Neg Ent deriving (Eq, Show)
+data Entero = Zero | Succ Entero | Neg Entero deriving (Eq, Show)
 
 
 {-
@@ -7,7 +7,7 @@ data Ent = Zero | Succ Ent | Neg Ent deriving (Eq, Show)
  Uso 1: suma_ent (Succ (Succ ( Succ Zero))) (Neg ( Succ ( Succ Zero))) = Succ Zero
  Uso 2: suma_ent (Neg(Succ (Succ ( Succ Zero)))) (Neg ( Succ ( Succ Zero))) = Neg (Succ (Succ (Succ (Succ (Succ Zero)))))
 -}
-suma_ent :: Ent -> Ent -> Ent
+suma_ent :: Entero -> Entero -> Entero
 -- Casos Base (Identidad)
 suma_ent Zero m = m
 suma_ent n Zero = n
@@ -24,7 +24,7 @@ suma_ent (Neg n) (Succ m) = resta_ent (Succ m) n
  Descripción: Calcula la resta de dos enteros.
 -}
 
-resta_ent :: Ent -> Ent -> Ent
+resta_ent :: Entero -> Entero -> Entero
 -- Casos Base
 resta_ent n Zero = n
 resta_ent Zero (Succ m) = Neg (Succ m)
@@ -34,3 +34,4 @@ resta_ent Zero (Neg m) = Succ m
 resta_ent (Succ n) (Succ m) = resta_ent n m
 resta_ent (Neg n) (Neg m) = resta_ent n m
 resta_ent n (Neg m) = suma_ent n (Succ m)
+resta_ent (Neg n) (Suc m) = Neg (Suc (suma_ent n m))
